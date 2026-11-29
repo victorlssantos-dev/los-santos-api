@@ -7,6 +7,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import projeto_1.Los.Santos.business.UsuarioService;
+import projeto_1.Los.Santos.controller.Converter.Converter;
 import projeto_1.Los.Santos.controller.dtos.UsuarioDTO;
 import projeto_1.Los.Santos.infrastructure.entity.Usuario;
 import projeto_1.Los.Santos.infrastructure.security.JwtUtil;
@@ -14,15 +15,17 @@ import projeto_1.Los.Santos.infrastructure.security.JwtUtil;
 @RestController
 @RequestMapping("/usuario")
 @RequiredArgsConstructor
+
 public class UsuarioController {
+    private final Converter converter;
 
     private final AuthenticationManager authenticationManager;
     private final UsuarioService usuarioService;
     private final JwtUtil jwtUtil;
 
     @PostMapping
-    public ResponseEntity<Usuario> salvaUsuario(@RequestBody Usuario usuario) {
-        return ResponseEntity.ok(usuarioService.salvaUsuario(usuario));
+    public ResponseEntity<UsuarioDTO> salvaUsuario(@RequestBody UsuarioDTO usuarioDTO) {
+        return ResponseEntity.ok(usuarioService.salvaUsuario(usuarioDTO));
     }
 
     @PostMapping("/login")

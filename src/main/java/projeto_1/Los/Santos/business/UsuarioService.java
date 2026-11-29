@@ -3,6 +3,8 @@ package projeto_1.Los.Santos.business;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import projeto_1.Los.Santos.controller.Converter.Converter;
+import projeto_1.Los.Santos.controller.dtos.UsuarioDTO;
 import projeto_1.Los.Santos.infrastructure.entity.Usuario;
 import projeto_1.Los.Santos.infrastructure.exceptions.ConflictException;
 import projeto_1.Los.Santos.infrastructure.exceptions.ResourceNotFoundException;
@@ -13,14 +15,18 @@ import projeto_1.Los.Santos.infrastructure.repository.UsuarioRepository;
 public class UsuarioService {
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+    private final Converter converter;
 
-    public Usuario salvaUsuario(Usuario usuario) {
+    public UsuarioDTO salvaUsuario(UsuarioDTO usuarioDTO) {
         // 1. Valida diretamente. Se o e-mail já existir, a exceção é lançada e o método pára aqui.
-        validaEmailDuplicado(usuario.getEmail());
-        validaCpfDuplicado(usuario.getCpf());
-        usuario.setSenha(passwordEncoder.encode(usuario.getSenha()));
+        validaEmailDuplicado(usuarioDTO.getEmail());
+        validaCpfDuplicado(usuarioDTO.getCpf());
+
+        Usuario usuario = converter.paraUsuario(usuarioDTO);
+        usuarioDTO.setSenha(passwordEncoder.encode(usuarioDTO.getSenha()));
+        usuario = usuarioRepository.save(usuario);
         // 2. Salva e devolve o usuário criado
-        return usuarioRepository.save(usuario);
+        return converter.paraUsuarioDTO(usuario);
     }
 
     private void validaEmailDuplicado(String email) {

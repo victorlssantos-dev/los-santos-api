@@ -1,10 +1,7 @@
 package projeto_1.Los.Santos.infrastructure.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.List;
 
@@ -14,6 +11,7 @@ import java.util.List;
 @AllArgsConstructor
 @Entity
 @Table(name = "usuario")
+@Builder
 public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -39,9 +37,9 @@ public class Usuario {
     // Informa ao JPA como ligar as tabelas no banco de dados. Ele cria ou utiliza a coluna usuario_id dentro da tabela Endereço,
     // apontando para a coluna id da tabela Usuário.
     @JoinColumn(name = "usuario_id", referencedColumnName = "id")
-    private List<Endereco> endereco;
+    private List<Endereco> enderecos;
 
     @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "usuario_id", referencedColumnName = "id")
-    private List<Telefone> telefone;
+    private List<Telefone> telefones;
 }
